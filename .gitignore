@@ -1,0 +1,5 @@
+# scratch & regenerable intermediates (keep the merged result files)
+research/records/part-*.jsonl
+research/tmp_*
+research/*.log
+*.tmp

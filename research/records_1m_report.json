@@ -1,0 +1,46 @@
+{
+  "tag": "1m",
+  "horizon": 1000000,
+  "total": 34816,
+  "counts": {
+    "h": 11812,
+    "r": 19345,
+    "a": 3659,
+    "e": 0
+  },
+  "pct": {
+    "h": 33.93,
+    "r": 55.56,
+    "a": 10.51,
+    "e": 0
+  },
+  "transitions": {
+    "h->h": 11595,
+    "r->r": 19315,
+    "a->a": 3597,
+    "a->h": 217,
+    "h->a": 61,
+    "a->r": 30,
+    "r->a": 1
+  },
+  "highwayTransient": {
+    "q25": 0,
+    "q50": 0,
+    "q75": 1,
+    "q90": 5,
+    "q99": 19954,
+    "max": 891098,
+    "record": "0N1.1N0.1L1.0R0"
+  },
+  "stillTransient": {
+    "q50": 0,
+    "q90": 16,
+    "q99": 253,
+    "max": 821336,
+    "record": "0L1.0N0.1L0.0L1"
+  },
+  "longHighways": 227,
+  "slowStills": 20,
+  "ghosts": 61,
+  "lateBloomersFromActive": 217
+}

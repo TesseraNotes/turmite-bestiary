@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Turmite Bestiary — small machines that draw</title>
+<meta name="description" content="A field guide to two-dimensional Turing machines: highway builders, tessellators, still lifes and wanderers, with a live field kit and notes from a census of half a million rules.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' fill='%23f4eddb'/%3E%3Crect x='2' y='17' width='6' height='6' fill='%23be3e26'/%3E%3Crect x='8' y='11' width='6' height='6' fill='%23be3e26'/%3E%3Crect x='14' y='5' width='6' height='6' fill='%231f1b16'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#bestiary">Skip to the bestiary</a>
+
+<header class="masthead" id="top">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="#top" aria-label="The Turmite Bestiary — back to top">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="19" width="6" height="6" fill="#be3e26"/>
+        <rect x="7" y="13" width="6" height="6" fill="#be3e26"/>
+        <rect x="13" y="7" width="6" height="6" fill="#1f1b16"/>
+        <rect x="19" y="1" width="6" height="6" fill="#1f1b16"/>
+        <rect x="13" y="19" width="6" height="6" fill="#227678"/>
+        <rect x="19" y="13" width="6" height="6" fill="#c9922d"/>
+      </svg>
+      <span class="brand-name">The Turmite Bestiary</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#bestiary">Bestiary</a>
+      <a href="#kit">Field kit</a>
+      <a href="#notes">Field notes</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">A field guide to two-dimensional Turing machines</p>
+        <h1 id="hero-title">Small machines<br>that <em>draw</em>.</h1>
+        <p class="lede">Give a single ant a few rules — read this cell, write that colour, turn, step — and it will scribble, build mazes, lay highways, or stop for good. Here are twenty-six such machines, collected from a census of half a million rules, verified, and sketched from life.</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#bestiary">Open the cabinet</a>
+          <a class="btn btn-ghost" href="#kit">Try one yourself</a>
+        </div>
+        <ul class="hero-facts" aria-label="The collection in numbers">
+          <li><b>26</b><span>specimens</span></li>
+          <li><b>4</b><span>habits</span></li>
+          <li><b>545,536</b><span>rules surveyed</span></li>
+          <li><b>0</b><span>dependencies</span></li>
+        </ul>
+      </div>
+      <figure class="hero-figure">
+        <svg class="hero-seal" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="sealCirc" d="M60,60 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs>
+          <circle cx="60" cy="60" r="56" fill="rgba(250,246,234,.85)" stroke="#b03a24" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="32" fill="none" stroke="#b03a24" stroke-width="1"/>
+          <text font-family="Segoe UI, system-ui, sans-serif" font-size="9.2" font-weight="700" letter-spacing="2.1" fill="#b03a24"><textPath href="#sealCirc" startOffset="3%">COLLECTED · VERIFIED · SKETCHED FROM LIFE ·</textPath></text>
+          <text x="60" y="57" text-anchor="middle" font-family="Palatino Linotype, Georgia, serif" font-style="italic" font-size="17" fill="#b03a24">vol. I</text>
+          <text x="60" y="72" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="7" font-weight="700" letter-spacing="1.8" fill="#b03a24">MMXXVI</text>
+        </svg>
+        <div class="plate-frame">
+          <canvas id="hero-canvas" role="img" aria-label="Langton's ant running live: a messy blob of ink slowly leaving on a diagonal highway."></canvas>
+        </div>
+        <figcaption>
+          <span class="fig-no">Plate I</span>
+          <span class="fig-title">Langton's Ant, live</span>
+          <span class="fig-step" id="hero-steps">step 0</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================== BESTIARY ============================== -->
+  <section class="section" id="bestiary" aria-labelledby="bestiary-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">The cabinet</p>
+        <h2 id="bestiary-title">Twenty-six small machines, <em>sorted by habit</em></h2>
+        <p class="section-lede">Every plate is drawn by the rule printed beneath it. Click one to open a living specimen: watch it work, change its tempo, zoom in on the paper. The verdict on each label is what the machine was doing at the stated horizon — not a guess about forever.</p>
+      </header>
+      <div class="chips" id="filters" role="group" aria-label="Filter specimens by habit"></div>
+      <p class="mono" id="card-count" aria-live="polite" style="font-size:11.5px;color:var(--ink-soft);margin:-14px 0 18px"></p>
+      <div class="cards" id="cards"></div>
+      <noscript><p>This cabinet needs JavaScript to draw its plates. The rules are all listed in <code>bestiary-data.js</code>.</p></noscript>
+    </div>
+  </section>
+
+  <!-- ============================== FIELD KIT ============================== -->
+  <section class="section section-alt" id="kit" aria-labelledby="kit-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">The field kit</p>
+        <h2 id="kit-title">Build your own <em>ant</em></h2>
+        <p class="section-lede">A turmite is only a table of instructions. Each box below says: <strong>write this colour, turn this way, switch to this state</strong>. Click the swatches, turns and states to rewrite the machine; it starts over immediately. When you think it has settled into a habit, take a reading — the kit quietly runs 40,000 steps ahead and checks.</p>
+      </header>
+
+      <div class="kit-grid">
+        <div class="kit-stage">
+          <div class="kit-canvas-wrap" id="kit-wrap">
+            <canvas id="kit-canvas" role="img" aria-label="Live drawing of the machine you have built in the field kit"></canvas>
+            <div class="zoom-stack" aria-hidden="false">
+              <button type="button" id="kit-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+              <button type="button" id="kit-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+              <button type="button" id="kit-zoom-fit" class="fit" title="Fit figure" aria-label="Fit figure to canvas">fit</button>
+            </div>
+            <span class="zoom-hint" id="kit-hint">scroll to zoom · drag to pan</span>
+          </div>
+
+          <div class="transport">
+            <button type="button" class="icon-btn play" id="kit-play" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.2h3.2v11.6H3.5zM9.3 2.2h3.2v11.6H9.3z"/></svg></button>
+            <button type="button" class="icon-btn" id="kit-step" aria-label="Step once" title="Step one cell"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.4v11.2l7.2-5.6z"/><path d="M11.2 2.4h2v11.2h-2z"/></svg></button>
+            <button type="button" class="icon-btn" id="kit-reset" aria-label="Restart the machine" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
+            <div class="speed">
+              <label for="kit-speed">Speed</label>
+              <input type="range" id="kit-speed" min="0" max="100" value="45" step="1">
+              <output id="kit-speed-out" for="kit-speed">600 steps/s</output>
+            </div>
+          </div>
+          <div class="livestats" id="kit-stats" aria-live="off">
+            <span>step <b id="kit-step-n">0</b></span>
+            <span><b id="kit-cells">0</b> cells painted</span>
+            <span>box <b id="kit-box">1 × 1</b></span>
+          </div>
+        </div>
+
+        <div class="kit-panel">
+          <div class="shape-row">
+            <div><span class="seg-label" id="lbl-states">States</span><span class="seg" id="kit-states" role="group" aria-labelledby="lbl-states"></span></div>
+            <div><span class="seg-label" id="lbl-colors">Colours</span><span class="seg" id="kit-colors" role="group" aria-labelledby="lbl-colors"></span></div>
+          </div>
+          <p class="subhead" style="margin-bottom:6px"><span>Instruction table</span><span style="font-weight:600;letter-spacing:.04em">state × cell colour</span></p>
+          <div id="kit-editor"></div>
+          <p class="rt-legend">In each box: swatch = colour to write (click to cycle) · <b>N R L U</b> turn none, right, left or back · last row = next state (click to cycle). Blank = the paper colour.</p>
+          <div class="kit-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="kit-random">Surprise me</button>
+            <button type="button" class="btn btn-solid btn-sm" id="kit-read">Take a reading</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="kit-copy">Copy code</button>
+          </div>
+          <div class="reading is-active" id="kit-reading" aria-live="polite">
+            <span class="rlabel">Reading</span>
+            <span id="kit-reading-text">The kit starts with Langton's ant. Change any instruction, or press “Take a reading” to run 40,000 steps ahead and check what the machine is up to.</span>
+          </div>
+          <div class="codebox kit-code">
+            <code id="kit-code">1R0.0L0</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== FIELD NOTES ============================== -->
+  <section class="section" id="notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <header class="section-head" style="margin-inline:auto;text-align:center;max-width:780px">
+        <p class="kicker" style="display:inline-block">Field notes</p>
+        <h2 id="notes-title">How the cabinet was <em>collected</em></h2>
+      </header>
+
+      <div class="notes">
+        <p>Everything in this guide begins with one small idea. Put an ant on an endless sheet of graph paper. Give each square a colour and the ant a handful of states. Whenever the ant is standing on a square it looks up, in a little table, what to do for that <em>(state, colour)</em> pair: write a new colour, make a quarter-turn or none, switch to another state, and step forward. That is a <strong>turmite</strong> — a two-dimensional Turing machine — and it is astonishing how much a few dozen instructions can want to do.</p>
+
+        <p>The table for Langton's ant, the most famous of them all, has only two rows:</p>
+
+        <div class="rule-example">
+          <div class="subhead" style="margin-bottom:4px"><span>Rule 1R0.0L0 — Langton's ant</span><span>1 state · 2 colours</span></div>
+          <div id="example-table"></div>
+          <p class="rt-legend">Swatch = colour to write · <b>N</b> straight, <b>R</b> right, <b>L</b> left, <b>U</b> turn back · circled letter = next state. Entries are read state by state, blank cell first.</p>
+        </div>
+
+        <p>In this guide a rule is written as a single line of code: three characters per entry, entries ordered by state and then by cell colour. <code>1R0</code> means “write colour 1, turn right, go to state 0”. The dot is only there to help the eye. Langton's ant is <code>1R0.0L0</code>; mirror images, renamed states and renamed colours are treated as the same machine, since relabelling never changes what it draws.</p>
+
+        <h3><span class="no">01</span>The census</h3>
+        <p>The rules were surveyed in two passes with Node scripts in <code>tools/</code>. First, every single two-state, two-colour rule was run — all 16⁴&nbsp;=&nbsp;65,536 of them, which is 34,816 genuinely distinct machines once mirrors and relabellings are folded away. Because the larger rule spaces are astronomically big (a three-state, three-colour turmite has over a hundred trillion tables), the rest of the survey is a random sample from each shape, stratified by nothing at all.</p>
+
+        <div class="statband" aria-label="Census statistics">
+          <div><b>545,536</b><span>rules run in the first pass<br>about 2.2 billion steps</span></div>
+          <div><b>34,816</b><span>distinct two-by-two machines<br>(from 65,536 tables)</span></div>
+          <div><b>891,098</b><span>steps of scribbling before<br>the latest highway sets off</span></div>
+        </div>
+
+        <table class="dtable">
+          <caption>Table 1 · What was scanned</caption>
+          <thead><tr><th>Shape (states × colours)</th><th>Whole rule space</th><th class="num">Rules run</th></tr></thead>
+          <tbody>
+            <tr><td>1 × 2 — the ant</td><td>hand-picked</td><td class="num">1</td></tr>
+            <tr><td>2 × 2</td><td>65,536</td><td class="num">65,536 · exhaustive</td></tr>
+            <tr><td>2 × 3</td><td>191,102,976</td><td class="num">150,000 · random</td></tr>
+            <tr><td>3 × 2</td><td>191,102,976</td><td class="num">150,000 · random</td></tr>
+            <tr><td>2 × 4</td><td>≈ 1.10 × 10<sup>12</sup></td><td class="num">60,000 · random</td></tr>
+            <tr><td>4 × 2</td><td>≈ 1.10 × 10<sup>12</sup></td><td class="num">60,000 · random</td></tr>
+            <tr><td>3 × 3</td><td>≈ 1.02 × 10<sup>14</sup></td><td class="num">60,000 · random</td></tr>
+          </tbody>
+        </table>
+
+        <p>Each of those runs took just 4,000 steps — barely a glance at the paper. Machines that were still drawing were followed for tens or hundreds of thousands of steps, and after the cabinet had been chosen every single one of the 34,816 two-by-two classes was followed to <strong>1,000,000 steps</strong> with the strict confirmation rule used throughout this guide (at least 12,000 steps and twelve full cycles of repetition). Twelve worker threads finished that census in about eight minutes. The counts for the random samples remain anecdotes about vast spaces; only the two-by-two world was counted exhaustively.</p>
+
+        <h3><span class="no">02</span>Four habits</h3>
+        <p>After a long run, a turmite we have followed is almost always doing one of three things: it has settled into a repeating loop in place (a <strong>still life</strong>), it has escaped on a <strong>highway</strong> — a pattern that repeats every <em>p</em> steps while sliding by a fixed vector — or it has not settled at all. (A fourth habit is editorial: <strong>tessellators</strong> are the ones still growing that make tidy walls, squares and pinwheels; <strong>wanderers</strong> are the ones that grow like weeds.)</p>
+
+        <p>In the full census, <strong>11,812</strong> of the 34,816 classes (33.9 %) had settled on a highway by step 1,000,000, <strong>19,345</strong> (55.6 %) had settled into a repeating loop, and <strong>3,659</strong> (10.5 %) were still growing. An earlier 1-in-17 preview at 200,000 steps (2,048 machines) had given almost exactly the same split — 34.7 %, 54.1 % and 11.2 % — which was reassuring.</p>
+
+        <div class="bars" role="img" aria-label="Bar chart of habits of all 34,816 two-by-two machines at 1,000,000 steps: 11,812 highways, 19,345 still lifes, 3,659 still growing.">
+          <h4>All 34,816 two-by-two machines, at step 1,000,000</h4>
+          <p class="cap">Every symmetry class, each followed to one million steps and checked with the long confirmation window.</p>
+          <div class="bars-row"><span>Highway</span><span class="bars-track"><span class="bars-fill" style="width:33.9%;background:var(--red-bright)"></span></span><span class="n">11,812</span></div>
+          <div class="bars-row"><span>Still life</span><span class="bars-track"><span class="bars-fill" style="width:55.6%;background:var(--ink)"></span></span><span class="n">19,345</span></div>
+          <div class="bars-row"><span>Still growing</span><span class="bars-track"><span class="bars-fill" style="width:10.5%;background:var(--violet)"></span></span><span class="n">3,659</span></div>
+        </div>
+
+        <p>The most common highway in this little universe is Langton's ant itself and its many disguises: a period-104 diagonal road that appears at step 9,977. In the full census the quarter, median and three-quarter marks for the moment a highway begins are steps 0, 0 and 1 — most roads begin at once or within a single cycle. But the tail is long: nine in ten highways are under way by step 5, the top percentile starts after step 19,954, and the latest departure in the whole census waits until step <strong>891,098</strong>.</p>
+
+        <h3><span class="no">03</span>Late bloomers</h3>
+        <p>That long tail is why the cabinet has rules with names like The Long Wanderer and The Marathon. The full census makes the point sharply: 227 of the 34,816 classes do not begin a highway until after step 10,000, and twenty still lifes do not settle until after step 10,000. The two record holders of the 1,000,000-step census are in the cabinet, both confirmed at five million steps: <em>The Marathon</em> (<code>0N1.1N0.1L1.0R0</code>), which scribbles for <strong>891,098 steps</strong> before leaving on a period-154 road, and <em>The Late Sleeper</em> (<code>0L1.0N0.1L0.0L1</code>), which settles only at step <strong>821,336</strong> into a 72-step loop.</p>
+
+        <p>They are not the end of the story. An earlier intermediate pass — a 60,000-step look at 3,220 rich machines that were still unsettled at step 20,000 — had found 169 highways, 161 of them starting after step 4,000; its record, 108,533, looks almost hasty now. So after the million-step census we did not stop. We followed all <strong>3,659</strong> classes still growing at step 1,000,000 on to <strong>5,000,000</strong> steps: <strong>3,618</strong> were still growing, while 37 looked like new highways and 4 like new still lifes — all 41 starting between step 1.1 million and step 4,999,934. Watching those 41 machines on to <strong>12,000,000</strong> steps, 8 broke down again and 33 kept repeating. Among the 33 are a highway that does not set off until step <strong>4,925,280</strong> (<code>1L0.0L1.1U0.1N0</code>, period 123) and a still life that only settles at step <strong>4,300,340</strong> (<code>1L0.0L1.1L0.1R0</code>, period 28). So “the record” here means the record of the stated horizon: every latest is a lower bound, and the cabinet’s two champions are champions of the 1,000,000-step census.</p>
+
+        <div class="pull">A machine can scribble for nearly five million steps and still turn out to have been a road-builder all along.<cite>1L0.0L1.1U0.1N0 — leaves at step 4,925,280; still on the road at 12,000,000</cite></div>
+
+        <h3><span class="no">04</span>Ghost highways</h3>
+        <p>Our first test for a highway was generous: if the ant's position, heading and state repeated with period <em>p</em> for a few thousand steps, we called it a road. Then we ran everything longer and discovered <strong>ghosts</strong>. In the full 1,000,000-step census, <strong>61</strong> of the 11,656 classes that had looked like highways back at step 20,000 had broken up (and one apparent still life had started growing again). In the earlier 200,000-step preview the rate was three in 710.</p>
+
+        <p>The grand ghost is in the cabinet as <strong>The Sleeper</strong> (<code>2R0.2R0.0L1.0L0.0R0.1R1</code>). It spends 284,414 steps growing a textured diamond, then abruptly leaves on a period-508 highway. It holds that road for 46,058 steps — ninety complete cycles — and then the road dissolves under it and it goes back to its square. Any check shorter than about fifty thousand steps would have been fooled.</p>
+
+        <p>So the verdicts in this guide are deliberately modest. “Highway” means: at the stated horizon, the ant has been repeating with period <em>p</em> for at least 12,000 steps and at least twelve full cycles. That is still evidence, not proof — but it is the kind of evidence that survives longer runs, ghost stories and second thoughts.</p>
+
+        <p>And the trap waits at every horizon. Of the 41 machines that first looked settled between one and five million steps, the eight that later broke had all begun their “settled” regime within the last 27,500 steps before the five-million mark — and all had broken within 23,000 steps of crossing it. When you stop watching, whatever is happening tends to look permanent.</p>
+
+        <h3><span class="no">05</span>Still lifes</h3>
+        <p>Settling is the commoner fate: <strong>19,345 of the 34,816</strong> classes end up as still lifes. A still life has stopped travelling; its board repeats exactly, in place, every <em>p</em> steps. Half of them are in their final loop from the very first step, but the stragglers are remarkable: twenty need more than 10,000 steps to settle, and the slowest, <em>The Late Sleeper</em> (<code>0L1.0N0.1L0.0L1</code>), creeps along for <strong>821,336 steps</strong> before it repeats every 72 steps. Cycles range from a single step to 496 steps — the longest ones belonging to tiny 4 × 4 figures with fewer than a dozen painted cells. Many look like nothing so much as inkblots: a ragged island that no longer does anything except shiver on the spot.</p>
+
+        <h3><span class="no">06</span>Loose ends</h3>
+        <p>Things we did not settle, and would like to:</p>
+        <ul class="checklist">
+          <li><b>Do all two-state, two-colour machines eventually settle?</b> After following all 34,816 classes to 1,000,000 steps, 3,659 (10.5 %) were still growing. Followed on to 5,000,000 steps, 3,618 of those were still growing, 37 had found a highway and 4 had settled into a loop — and run on to 12,000,000 steps, 8 of those 41 broke down again while 33 kept repeating. We still do not know whether any two-state machine grows forever, or whether the tail of late bloomers ever ends. Periods longer than 800 steps were not searched for, so a very slow loop can still hide in the “growing” pile.</li>
+          <li><b>What is the largest still-life period?</b> 496 in the 1,000,000-step census — several machines shuttle around a 496-step cycle on a 4 × 4 figure with fewer than a dozen painted cells. Periods beyond 800 were not searched for; they would sit in the “still growing” pile.</li>
+          <li><b>Are the larger shapes really just the two-by-two world in disguise?</b> The random samples were dominated by machines that never visited some of their states or colours — like a two-state ant wearing a costume. Filtering for full use of the instruction table is what produced the strange three-colour highways and the colour-weave tessellators here, but a proper survey would sample connected rule spaces, not random tables.</li>
+          <li><b>Why are there ghost highways at all?</b> A road that lasts ninety cycles and then melts should tell us something about how these machines store information. We have no theory to offer, only the observation.</li>
+        </ul>
+
+        <h3><span class="no">07</span>Reproducing the cabinet</h3>
+        <p>The whole project lives beside this page, with no dependencies beyond Node.js. The raw sweep files are in <code>research/runs/</code>; the full 1,000,000-step census is <code>research/records_1m.jsonl</code>; the deep-run verdicts, sub-samples, sheets and record checks are in <code>research/</code>. To re-verify every specimen, redraw every plate and regenerate <code>bestiary-data.js</code>:</p>
+        <p><code>node tools/build-specimens.mjs</code></p>
+        <p>To repeat the survey itself: <code>tools/search.mjs</code> sweeps rule space, <code>tools/sweep.mjs</code> folds symmetries and re-scans, <code>tools/deep-all.mjs</code> and <code>tools/robust-stats.mjs</code> do the intermediate long checking, and <code>tools/records.mjs --steps 1000000 --tag 1m</code> reruns the full census across worker threads (about eight minutes on twelve cores; <code>tools/records-verify.mjs</code> re-checks the record holders at five million steps). The stragglers are followed with <code>tools/records.mjs --codes research/active_1m_codes.txt --steps 5000000 --tag active5m</code> and <code>tools/ghost-check.mjs --to 12000000</code>. <code>tools/plate.mjs</code> renders the plates without a browser; the text of each label is edited in <code>tools/specimens.src.mjs</code>. Field notes on the making of the guide, including dead ends and the afternoon’s long sweeps, are in <code>docs/dev-journal.md</code>.</p>
+
+        <p class="colophon">The Turmite Bestiary · compiled on the winter solstice, 2026, in a quiet corner of its own workspace; second edition the same evening, after all 34,816 classes had been followed to one million steps and the stragglers to five and twelve million. No trackers, no network requests, no build step: system fonts, a handful of scripts, and rather a lot of small machines. The ant named Christopher Langton's was first described by him in 1986; every other rule here was found by brute curiosity.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="footer-brand">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="19" width="6" height="6" fill="#be3e26"/><rect x="7" y="13" width="6" height="6" fill="#be3e26"/><rect x="13" y="7" width="6" height="6" fill="#1f1b16"/><rect x="19" y="1" width="6" height="6" fill="#1f1b16"/><rect x="13" y="19" width="6" height="6" fill="#227678"/><rect x="19" y="13" width="6" height="6" fill="#c9922d"/></svg>
+      The Turmite Bestiary
+    </span>
+    <p class="footer-note">A local, self-contained field guide made in its own workspace: HTML, CSS, one data file, one script. Every plate was drawn by the rule printed under it.</p>
+    <a class="footer-top" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- ============================== SPECIMEN SHEET (modal) ============================== -->
+<div class="overlay" id="viewer" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="v-name" tabindex="-1">
+    <button type="button" class="sheet-close" id="v-close" aria-label="Close specimen">×</button>
+    <div class="sheet-grid">
+      <div class="viewer-stage" id="v-stage">
+        <div class="viewer-canvas-wrap" id="v-wrap">
+          <canvas id="v-canvas" role="img" aria-label="Live drawing of the selected specimen"></canvas>
+          <div class="zoom-stack">
+            <button type="button" id="v-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+            <button type="button" id="v-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+            <button type="button" id="v-zoom-fit" class="fit" title="Fit figure" aria-label="Fit figure to canvas">fit</button>
+          </div>
+          <span class="zoom-hint">scroll to zoom · drag to pan · double-click to refit</span>
+        </div>
+        <div class="transport">
+          <button type="button" class="icon-btn play" id="v-play" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.2h3.2v11.6H3.5zM9.3 2.2h3.2v11.6H9.3z"/></svg></button>
+          <button type="button" class="icon-btn" id="v-step" aria-label="Step once" title="Step one cell"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.4v11.2l7.2-5.6z"/><path d="M11.2 2.4h2v11.2h-2z"/></svg></button>
+          <button type="button" class="icon-btn" id="v-reset" aria-label="Restart from step zero" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
+          <div class="speed">
+            <label for="v-speed">Speed</label>
+            <input type="range" id="v-speed" min="0" max="100" value="42" step="1">
+            <output id="v-speed-out" for="v-speed">900 steps/s</output>
+          </div>
+        </div>
+        <div class="livestats" aria-live="off">
+          <span>step <b id="v-steps">0</b></span>
+          <span><b id="v-cells">0</b> cells painted</span>
+          <span>box <b id="v-box">1 × 1</b></span>
+        </div>
+      </div>
+
+      <div class="viewer-info">
+        <p class="kicker plain" id="v-group" style="margin-bottom:10px">Road builder</p>
+        <h2 id="v-name">Specimen</h2>
+        <p class="blurb" id="v-blurb"></p>
+        <p class="watch" id="v-watch">▸ <span></span></p>
+        <dl class="factgrid" id="v-facts"></dl>
+        <div class="subhead"><span>Rule table</span><span id="v-shape"></span></div>
+        <div id="v-table"></div>
+        <p class="rt-legend">Swatch = colour to write · <b>N</b> straight, <b>R</b> right, <b>L</b> left, <b>U</b> turn back · circled letter = next state.</p>
+        <div class="codebox">
+          <code id="v-code"></code>
+          <button type="button" class="copy-btn" id="v-copy">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="bestiary-data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
