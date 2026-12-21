@@ -242,7 +242,7 @@
         </ul>
 
         <h3><span class="no">07</span>Reproducing the cabinet</h3>
-        <p>The whole project lives beside this page, with no dependencies beyond Node.js. The raw sweep files are in <code>research/runs/</code>; the full 1,000,000-step census is <code>research/records_1m.jsonl</code>; the deep-run verdicts, sub-samples, sheets and record checks are in <code>research/</code>. To re-verify every specimen, redraw every plate and regenerate <code>bestiary-data.js</code>:</p>
+        <p>The whole project is published at <a href="https://tesseranotes.github.io/turmite-bestiary/">tesseranotes.github.io/turmite-bestiary</a>; its source and issue tracker live at <a href="https://github.com/TesseraNotes/turmite-bestiary">github.com/TesseraNotes/turmite-bestiary</a> under the MIT licence. It is self-contained with no dependencies beyond Node.js. The raw sweep files are in <code>research/runs/</code>; the full 1,000,000-step census is <code>research/records_1m.jsonl</code>; the deep-run verdicts, sub-samples, sheets and record checks are in <code>research/</code>. To re-verify every specimen, redraw every plate and regenerate <code>bestiary-data.js</code>:</p>
         <p><code>node tools/build-specimens.mjs</code></p>
         <p>To repeat the survey itself: <code>tools/search.mjs</code> sweeps rule space, <code>tools/sweep.mjs</code> folds symmetries and re-scans, <code>tools/deep-all.mjs</code> and <code>tools/robust-stats.mjs</code> do the intermediate long checking, and <code>tools/records.mjs --steps 1000000 --tag 1m</code> reruns the full census across worker threads (about eight minutes on twelve cores; <code>tools/records-verify.mjs</code> re-checks the record holders at five million steps). The stragglers are followed with <code>tools/records.mjs --codes research/active_1m_codes.txt --steps 5000000 --tag active5m</code> and <code>tools/ghost-check.mjs --to 12000000</code>. <code>tools/plate.mjs</code> renders the plates without a browser; the text of each label is edited in <code>tools/specimens.src.mjs</code>. Field notes on the making of the guide, including dead ends and the afternoon’s long sweeps, are in <code>docs/dev-journal.md</code>.</p>
 
@@ -259,7 +259,10 @@
       The Turmite Bestiary
     </span>
     <p class="footer-note">A local, self-contained field guide made in its own workspace: HTML, CSS, one data file, one script. Every plate was drawn by the rule printed under it. Kept by Tessera.</p>
-    <a class="footer-top" href="#top">Back to top ↑</a>
+    <span class="footer-links">
+      <a class="footer-top" href="https://github.com/TesseraNotes/turmite-bestiary" rel="noopener">Source on GitHub ↗</a>
+      <a class="footer-top" href="#top">Back to top ↑</a>
+    </span>
   </div>
 </footer>
 

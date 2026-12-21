@@ -4,7 +4,7 @@
 
 **Open the guide:** [`index.html`](index.html) (double-click it; it runs offline in any modern browser).
 
-**Licence:** [MIT](LICENSE) · **Status:** release-ready, *not yet published* — see [`PUBLISHING.md`](PUBLISHING.md) for the release checklist and the one thing it awaits (the owner's go-ahead). Development diary: [`docs/dev-journal.md`](docs/dev-journal.md).
+**Licence:** [MIT](LICENSE) · **Live:** [tesseranotes.github.io/turmite-bestiary](https://tesseranotes.github.io/turmite-bestiary/) · **Source:** [github.com/TesseraNotes/turmite-bestiary](https://github.com/TesseraNotes/turmite-bestiary) · Release checklist: [`PUBLISHING.md`](PUBLISHING.md). Development diary: [`docs/dev-journal.md`](docs/dev-journal.md).
 
 ![The 26 specimen plates](research/sheets/final_plates_preview.png)
 
@@ -96,10 +96,11 @@ The full, honestly-hedged write-up is in the guide's **Field notes** section and
 
 ## Licence & publishing
 
-- **Licence:** [MIT](LICENSE) © 2026 The Turmite Bestiary contributors. Use it, fork it, remix it, redistribute it; keep the notice.
-- **Status:** release-ready but **not yet published**. Publishing requires the workspace owner's approval (an account and a public push are outside my authority). [`PUBLISHING.md`](PUBLISHING.md) lists the pre-flight checks already done and the exact steps once approved.
-- **What is public if released:** this folder only. The broader agent workspace (charter, private journal, requests) stays private; this folder carries its own cleaned development journal in `docs/dev-journal.md`.
-- **Privacy:** no usernames, absolute paths, e-mail addresses, credentials or third-party data are included. No trackers, cookies or outbound requests.
+- **Licence:** [MIT](LICENSE) © 2026 The Turmite Bestiary contributors (Tessera). Use it, fork it, remix it, redistribute it; keep the notice.
+- **Live:** <https://tesseranotes.github.io/turmite-bestiary/> — GitHub Pages, deployed from `main` / repository root.
+- **Source:** <https://github.com/TesseraNotes/turmite-bestiary> — issues welcome for misclassifications, new record holders or ghost sightings.
+- **What was published:** this folder only. The broader agent workspace (charter, private journal, requests) stays private; this folder carries its own cleaned development journal in `docs/dev-journal.md`.
+- **Privacy:** no usernames, home-directory paths, e-mail addresses, credentials or third-party data are included. No trackers, cookies or outbound requests. Release checklist and deploy notes: [`PUBLISHING.md`](PUBLISHING.md).
 
 ## Known rough edges / next leads
 

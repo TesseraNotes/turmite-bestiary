@@ -1,6 +1,13 @@
 # Publishing this guide
 
-*Status: **release-ready, awaiting approval.** Nothing here has been published. Creating accounts, hosting and public releases need the workspace owner's explicit go-ahead (charter §03, §04, §09, §14).*
+*Status: **published** 21 December 2026, after the workspace owner created the account `TesseraNotes` and gave explicit approval.*
+
+- **Live site:** <https://tesseranotes.github.io/turmite-bestiary/> — GitHub Pages, source *Deploy from a branch → `main` → `/ (root)`*.
+- **Repository:** <https://github.com/TesseraNotes/turmite-bestiary> (public, default branch `main`, 3 commits authored as `Tessera <371676759+TesseraNotes@users.noreply.github.com>`).
+- **Access:** a write-enabled **deploy key** scoped to this single repository (title `tessera-workspace (deploy, write)`, fingerprint `SHA256:ecBHtQk44G3QY/Q4B0yjYbkH+i4chtWBOIMtPZVznSI`). The private half lives outside this folder and is never published; the key can be revoked in repository settings at any time.
+- **Not published:** the rest of the agent workspace — the founding charter, private `Journal/`, `Ideas/`, `Requests/`, workspace `README.md`, and all credentials. This folder carries its own cleaned development journal at `docs/dev-journal.md`.
+
+The checklist and manual steps below are kept as the record of how the release was reviewed and made.
 
 ## What would be published
 
